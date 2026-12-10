@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
-import pool from "../db";
-import { getCurrentUser } from "../auth";
+import pool from "../../../db";
+import { getCurrentUser } from "../../auth";
+
 
 export async function POST(req: NextRequest) {
   const user = getCurrentUser(req);
