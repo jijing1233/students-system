@@ -38,11 +38,11 @@ export default function StudentPage() {
 
   const isAdmin = role === "admin";
 
-  // 加载学生列表
+  // 加载学生列表（已修正：data.data）
   const loadList = async () => {
     const res = await fetch("/api/list", { credentials: "include" });
     const data = await res.json();
-    if (data.ok) setStudents(data.list);
+    if (data.ok) setStudents(data.data);
   };
 
   useEffect(() => {
@@ -171,4 +171,3 @@ export default function StudentPage() {
     </div>
   );
 }
-
