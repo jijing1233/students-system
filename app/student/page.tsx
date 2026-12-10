@@ -80,7 +80,7 @@ export default function StudentPage() {
     setEditId(s.id);
     setForm({
       name: s.name,
-      studentId: s.studentId,
+      studentId: s.student_Id,
       major: s.major,
       phone: s.phone,
     });
