@@ -1,12 +1,15 @@
 import { NextResponse } from "next/server";
 import { Pool } from "@neondatabase/serverless";
+import { cookies } from "next/server";
 
 const pool = new Pool({
   connectionString: process.env.DATABASE_URL
 });
 
-export async function GET(req: Request) {
-  const userId = req.cookies.get("userId")?.value;
+export async function GET() {
+  const cookieStore = cookies();
+  const userId = cookieStore.get("userId")?.value;
+
   if (!userId) {
     return NextResponse.json({ ok: false });
   }
