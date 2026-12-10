@@ -1,4 +1,4 @@
-// File: D:\student-manage\app\api\student\add\route.ts
+// File: D:\12\app\api\student\add\route.ts
 import * as entry from '../../../../../../app/api/student/add/route.js'
 import type { NextRequest } from 'next/server.js'
 

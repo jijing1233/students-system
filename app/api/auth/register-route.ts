@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import pool from '@/lib/db';
+import pool from '../../db';
 
 export async function POST(req: NextRequest) {
   const { username, password } = await req.json();

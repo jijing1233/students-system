@@ -1,8 +1,14 @@
 {
   "/_not-found/page": "app/_not-found/page.js",
-  "/login/page": "app/login/page.js",
   "/api/login/route": "app/api/login/route.js",
+  "/api/register/route": "app/api/register/route.js",
+  "/api/student/add/route": "app/api/student/add/route.js",
+  "/api/student/update/route": "app/api/student/update/route.js",
+  "/api/student/list/route": "app/api/student/list/route.js",
+  "/page": "app/page.js",
   "/api/me/route": "app/api/me/route.js",
+  "/api/student/delete/route": "app/api/student/delete/route.js",
   "/student/page": "app/student/page.js",
+  "/login/page": "app/login/page.js",
   "/register/page": "app/register/page.js"
 }

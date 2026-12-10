@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import pool from '@/lib/db';
+import pool from '../db';
 
 export async function GET() {
   const res = await pool.query('SELECT * FROM students ORDER BY id');

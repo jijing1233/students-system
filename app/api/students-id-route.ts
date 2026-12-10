@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import pool from '@/lib/db';
+import pool from '../db';
 
 export async function PUT(req: NextRequest, { params }: { params: { id: string } }) {
   const { name, sno, major, phone } = await req.json();
