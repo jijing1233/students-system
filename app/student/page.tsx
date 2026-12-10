@@ -153,7 +153,7 @@ export default function StudentPage() {
           {students.map((s) => (
             <tr key={s.id}>
               <td style={{ border: "1px solid #aaa", padding: 8 }}>{s.name}</td>
-              <td style={{ border: "1px solid #aaa", padding: 8 }}>{s.studentId}</td>
+              <td style={{ border: "1px solid #aaa", padding: 8 }}>{s.student_Id}</td>
               <td style={{ border: "1px solid #aaa", padding: 8 }}>{s.major}</td>
               <td style={{ border: "1px solid #aaa", padding: 8 }}>{s.phone}</td>
               {isAdmin && (
