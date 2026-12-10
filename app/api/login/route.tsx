@@ -1,17 +1,33 @@
-import { NextRequest, NextResponse } from "next/server";
-import pool from "../../db";
+import { NextResponse } from "next/server";
+import { Pool } from "@neondatabase/serverless";
 
-export async function POST(req: NextRequest) {
-  const { username, password } = await req.json();
-  const result = await pool.query(
-    `SELECT id, username, role FROM users WHERE username = $1 AND password = crypt($2, password)`,
-    [username, password]
-  );
-  if (result.rows.length === 0) {
-    return NextResponse.json({ ok: false, message: "账号或密码错误" });
+const pool = new Pool({
+  connectionString: process.env.DATABASE_URL
+});
+
+export async function POST(req: Request) {
+  try {
+    const { username, password } = await req.json();
+    // 只根据用户名查询，密码不在SQL里匹配，后端JS对比字符串
+    const result = await pool.query(`SELECT * FROM users WHERE username=$1`, [username]);
+
+    if (result.rows.length === 0) {
+      return NextResponse.json({ ok: false, msg: "账号不存在" });
+    }
+
+    const user = result.rows[0];
+    if (user.password !== password) {
+      return NextResponse.json({ ok: false, msg: "密码错误" });
+    }
+
+    const response = NextResponse.json({
+      ok: true,
+      user: { id: user.id, username: user.username, role: user.role }
+    });
+    response.cookies.set("userId", user.id, { httpOnly: true, path: "/" });
+    return response;
+  } catch (err) {
+    console.error(err);
+    return NextResponse.json({ ok: false }, { status: 500 });
   }
-  const user = result.rows[0];
-  const res = NextResponse.json({ ok: true, user });
-  res.cookies.set("user", JSON.stringify(user), { httpOnly: true, path: "/" });
-  return res;
 }
