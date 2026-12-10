@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 type Student = {
   id: number;
   name: string;
-  student_Id: string;
+  student_id: string;
   major: string;
   phone: string;
 };
@@ -80,7 +80,7 @@ export default function StudentPage() {
     setEditId(s.id);
     setForm({
       name: s.name,
-      studentId: s.student_Id,
+      studentId: s.student_id,
       major: s.major,
       phone: s.phone,
     });
@@ -153,7 +153,7 @@ export default function StudentPage() {
           {students.map((s) => (
             <tr key={s.id}>
               <td style={{ border: "1px solid #aaa", padding: 8 }}>{s.name}</td>
-              <td style={{ border: "1px solid #aaa", padding: 8 }}>{s.student_Id}</td>
+              <td style={{ border: "1px solid #aaa", padding: 8 }}>{s.student_id}</td>
               <td style={{ border: "1px solid #aaa", padding: 8 }}>{s.major}</td>
               <td style={{ border: "1px solid #aaa", padding: 8 }}>{s.phone}</td>
               {isAdmin && (
