@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 type Student = {
   id: number;
   name: string;
-  studentId: string;
+  student_Id: string;
   major: string;
   phone: string;
 };
